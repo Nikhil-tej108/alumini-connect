@@ -29,7 +29,7 @@ function App() {
 
   const handleLogin = async (email, password) => {
     try {
-      const user = appState.login(email, password);
+      const user = await appState.login(email, password);
       if (user) {
         setCurrentUser(user);
         showToast(`Welcome back, ${user.name}!`, 'success');
@@ -46,7 +46,7 @@ function App() {
 
   const handleRegister = async (userData) => {
     try {
-      const newUser = appState.register(userData);
+      const newUser = await appState.register(userData);
       setCurrentUser(newUser);
       showToast(`Account created! Welcome, ${newUser.name}!`, 'success');
       return true;

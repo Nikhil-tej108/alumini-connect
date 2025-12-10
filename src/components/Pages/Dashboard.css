@@ -1,0 +1,143 @@
+.dashboard-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-6);
+}
+
+.dashboard-header {
+  text-align: center;
+  margin-bottom: var(--space-8);
+}
+
+.dashboard-header h1 {
+  color: var(--primary-700);
+  margin-bottom: var(--space-3);
+  font-size: 2.5rem;
+}
+
+.dashboard-header p {
+  color: var(--neutral-600);
+  font-size: 1.1rem;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: var(--space-6);
+}
+
+.dashboard-section {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--neutral-200);
+}
+
+.dashboard-section h2 {
+  color: var(--primary-600);
+  margin-bottom: var(--space-4);
+  font-size: 1.5rem;
+}
+
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--primary-100);
+  color: var(--primary-700);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.25rem;
+}
+
+.profile-info h3 {
+  color: var(--neutral-900);
+  margin: 0 0 var(--space-1);
+}
+
+.profile-info p {
+  color: var(--neutral-600);
+  margin: 0;
+}
+
+.profile-bio {
+  color: var(--neutral-700);
+  line-height: 1.6;
+}
+
+.profile-skills {
+  background: var(--neutral-50);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+}
+
+.events-list,
+.alumni-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.event-item,
+.alumnus-item {
+  padding: var(--space-4);
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-md);
+  background: var(--neutral-50);
+}
+
+.event-item h3,
+.alumnus-item h3 {
+  margin: 0 0 var(--space-2);
+  color: var(--primary-600);
+}
+
+.event-date,
+.event-location {
+  color: var(--neutral-600);
+  margin: var(--space-1) 0;
+  font-size: 0.9rem;
+}
+
+.alumnus-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.alumnus-info {
+  flex: 1;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--neutral-500);
+  padding: var(--space-6);
+}
+
+.empty-state a {
+  color: var(--primary-600);
+  text-decoration: none;
+  font-weight: 500;
+  margin-top: var(--space-2);
+  display: inline-block;
+}
+
+.empty-state a:hover {
+  text-decoration: underline;
+}

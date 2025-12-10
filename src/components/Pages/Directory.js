@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import Card, { CardBody } from '../Common/Card';
 import { appState } from '../../services/appState';
 import { debounce } from '../../services/utils';
@@ -12,6 +13,7 @@ const Directory = () => {
     mentorship: ''
   });
   const [alumni, setAlumni] = useState([]);
+  const navigate = useNavigate();
 
   const updateAlumni = debounce(() => {
     const filteredAlumni = appState.getAlumni(filters);
@@ -24,6 +26,10 @@ const Directory = () => {
 
   const handleFilterChange = (key, value) => {
     setFilters(prev => ({ ...prev, [key]: value }));
+  };
+
+  const handleViewProfile = (id) => {
+    navigate(`/profile/${id}`);
   };
 
   return (
@@ -105,7 +111,7 @@ const Directory = () => {
       {/* Alumni Grid */}
       <div className="grid grid-auto-fit">
         {alumni.map(alumnus => (
-          <Card key={alumnus.id} style={{ cursor: 'pointer' }}>
+          <Card key={alumnus.id} style={{ cursor: 'pointer' }} onClick={() => handleViewProfile(alumnus.id)}>
             <CardBody>
               <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', marginBottom: 'var(--space-4)' }}>
                 <div className="user-avatar">{alumnus.avatar}</div>
@@ -147,7 +153,7 @@ const Directory = () => {
                 ) : (
                   <span></span>
                 )}
-                <button className="btn btn-primary btn-sm">View Profile</button>
+                <button className="btn btn-primary btn-sm" onClick={(e) => { e.stopPropagation(); handleViewProfile(alumnus.id); }}>View Profile</button>
               </div>
             </CardBody>
           </Card>
